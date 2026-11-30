@@ -29,7 +29,7 @@ VALUES
 
 SELECT CATEGORY,sum(PRICE) as total_price
 from product
-GROUP BY CATEGORY ;  
+GROUP BY CATEGORY;  
 
 
 SELECT 
@@ -37,5 +37,5 @@ SELECT
     ROW_NUMBER() OVER (ORDER BY `PRICE`) AS RANKING
 FROM product;
 
-
+SELECT * FROM product;
 
