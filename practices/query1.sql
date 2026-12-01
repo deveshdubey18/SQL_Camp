@@ -29,6 +29,31 @@ VALUES
 ('arti','modi','SALES',1234527890,35000,'werggfd'),
 ('sweety','modi','HR',1234234890,25000,'qwergfd');
 
+INSERT INTO employees(F_NAME,L_NAME,DEPT,CONTACT,SALARY,ADDRESS) values
+('Ravi','Shah','IT',9876000101,48000,'North Street'),
+('Nisha','Kapoor','HR',9876000102,39000,NULL),
+('Aman','Verma','SALES',9876000103,42000,'Lake Road'),
+('Priya','Mehta','IT',9876000104,61000,NULL),
+('Kabir','Rao','SALES',9876000105,45500,'Park Avenue'),
+('Isha','Nair','HR',9876000106,37000,'West End'),
+('Dev','Patel','IT',9876000107,58000,NULL),
+('Mira','Joshi','SALES',9876000108,44000,'Hill Road'),
+('Arjun','Das','HR',9876000109,40500,NULL),
+('Tara','Sen','IT',9876000110,63500,'River Lane'),
+('Neil','Bose','SALES',9876000111,47000,NULL),
+('Anya','Gill','HR',9876000112,39500,'Market Street'),
+('Kunal','Roy','IT',9876000113,52500,NULL),
+('Rhea','Malik','SALES',9876000114,46000,'Garden Road'),
+('Yash','Sethi','HR',9876000115,41500,NULL),
+('Leena','Pillai','IT',9876000116,59000,'Central Avenue'),
+('Omar','Khan','SALES',9876000117,43500,NULL),
+('Diya','Bhat','HR',9876000118,40000,'Maple Street'),
+('Sahil','Arora','IT',9876000119,62000,NULL),
+('Zara','Reddy','SALES',9876000120,47500,'Oak Lane');
+
+
+
+
 
 
 SELECT * FROM EMPLOYEES;

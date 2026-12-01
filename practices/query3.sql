@@ -51,6 +51,5 @@ VALUES
     (7,4,58,'DELIVERED');
 
 
-
 SELECT * FROM SALES;
 
