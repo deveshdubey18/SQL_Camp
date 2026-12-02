@@ -20,4 +20,11 @@ FROM employees E
 JOIN SALES S 
 ON E.ID = S.EMP_ID; 
 
+## employees whose order status is pending
+SELECT E.F_NAME,E.L_NAME,E.DEPT,S.STATUS 
+FROM employees E 
+JOIN SALES S 
+ON E.ID = S.EMP_ID
+WHERE S.STATUS = 'PENDING';
+
 
