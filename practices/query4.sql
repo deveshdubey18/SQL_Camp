@@ -36,7 +36,19 @@ SELECT
     P.CATEGORY,
     (S.NO_SALES*P.PRICE) AS 'TOTAL SALES PRICE'
 FROM employees E
-LEFT JOIN SALES S 
+JOIN SALES S 
     ON E.ID = S.EMP_ID
-LEFT JOIN product P 
-    ON S.PROD_ID = P.ID;
+JOIN product P 
+    ON S.PROD_ID = P.ID
+ORDER BY P.CATEGORY, (S.NO_SALES*P.PRICE) DESC;
+
+
+
+## cross join
+
+select *
+from  employees
+CROSS JOIN product;
+
+
+
