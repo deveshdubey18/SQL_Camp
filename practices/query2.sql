@@ -3,52 +3,48 @@ use learnDB;
 
 ### Creating Products table
 
-CREATE TABLE PRODUCT(
-    ID SMALLINT PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE PRODUCTS(
+    ID INTEGER PRIMARY KEY AUTO_INCREMENT,
     NAME VARCHAR(50) NOT NULL,
     DESCRIPTION TEXT,
-    CATEGORY VARCHAR(20) NOT NULL,
+    CATEGORY VARCHAR(20) NOT NULL CHECK (category in ('Food','Electronics','Other')),
     PRICE INT NOT NULL
 );
 
 
-INSERT INTO PRODUCT
-    (NAME,DESCRIPTION,CATEGORY,PRICE)
-VALUES
-    ("Cola",'','drink',110),
-    ('Cookies','','food',200),
-    ('Chokolate','','food',200),
-    ('Milk Shake','','drink',130),
-    ('Soda Lite','','drink',110),
-    ('Apple Yogurt','','food',110),
-    ('Banana Milk Shake','','drink',90),
-    ('Mixed Fruit Salad','','food',180),
-    ('Mango Lassi','','drink',120),
-    ('Fruit candy','','food',40);
+INSERT INTO products (ID, NAME, DESCRIPTION, CATEGORY, PRICE) VALUES
+(1, 'Coffee', 'Ground medium-roast coffee', 'Food', 12),
+(2, 'Tea', 'Black tea bags, box of 20', 'Food', 8),
+(3, 'Notebook', 'Ruled paper notebook', 'Other', 5),
+(4, 'Headphones', 'Wired over-ear headphones', 'Electronics', 45),
+(5, 'Coffee', 'Whole-bean dark roast coffee', 'Food', 14),
+(6, 'Mouse', 'Wireless optical mouse', 'Electronics', 25),
+(7, 'Water Bottle', 'Reusable steel bottle', 'Other', 18),
+(8, 'Keyboard', 'Compact wired keyboard', 'Electronics', 35),
+(9, 'Tea', NULL, 'Food', 8),
+(10, 'USB Cable', 'One-meter USB-C cable', 'Electronics', 10),
+(11, 'Granola', 'Oat and honey snack bar pack', 'Food', 16),
+(12, 'Desk Lamp', 'LED adjustable desk lamp', 'Electronics', 32),
+(13, 'Mug', 'Ceramic mug, 300 ml', 'Other', 9),
+(14, 'Coffee', 'Instant coffee jar', 'Food', 12),
+(15, 'Charger', 'USB wall charger', 'Electronics', 20),
+(16, 'Tote Bag', 'Reusable cotton shopping bag', 'Other', 7),
+(17, 'Headphones', NULL, 'Electronics', 45),
+(18, 'Pasta', 'Durum wheat pasta, 500 g', 'Food', 4),
+(19, 'Notebook', 'Hard-cover ruled notebook', 'Other', 11),
+(20, 'Mouse', 'Ergonomic wireless mouse', 'Electronics', 30),
+(21, 'Juice', 'Orange juice, one liter', 'Food', 6),
+(22, 'Monitor', '24-inch office monitor', 'Electronics', 160),
+(23, 'Pen Set', 'Pack of five blue pens', 'Other', 6),
+(24, 'Tea', 'Green tea bags, box of 20', 'Food', 8),
+(25, 'Speaker', 'Portable Bluetooth speaker', 'Electronics', 55),
+(26, 'Snack Mix', NULL, 'Food', 10),
+(27, 'Backpack', 'Everyday laptop backpack', 'Other', 48),
+(28, 'Keyboard', 'Wireless full-size keyboard', 'Electronics', 35),
+(29, 'Olive Oil', 'Extra virgin olive oil, 500 ml', 'Food', 19),
+(30, 'Phone Stand', 'Adjustable desktop phone stand', 'Other', 13);
 
-INSERT INTO PRODUCT
-    (NAME,DESCRIPTION,CATEGORY,PRICE)
-VALUES
-    ('Orange Juice','Freshly squeezed','drink',150),
-    ('Green Tea',NULL,'drink',95),
-    ('Granola Bar','Oats and honey','food',75),
-    ('Lemonade',NULL,'drink',85),
-    ('Cheese Crackers','Baked snack','food',125),
-    ('Iced Coffee',NULL,'drink',175),
-    ('Strawberry Smoothie','Made with strawberries','drink',160),
-    ('Potato Chips',NULL,'food',60),
-    ('Trail Mix','Nuts and dried fruit','food',140),
-    ('Sparkling Water',NULL,'drink',55),
-    ('Vanilla Pudding','Single serve cup','food',90),
-    ('Ginger Ale',NULL,'drink',105),
-    ('Peanut Butter Cookies','Pack of six','food',115),
-    ('Mango Juice',NULL,'drink',135),
-    ('Veggie Wrap','Chilled wrap','food',220),
-    ('Hot Chocolate','','drink',145),
-    ('Rice Cakes','Lightly salted','food',80),
-    ('Apple Juice',NULL,'drink',100),
-    ('Yogurt Parfait','Yogurt with fruit','food',190),
-    ('Mineral Water',NULL,'drink',45);
+
 
 
 
@@ -63,5 +59,5 @@ SELECT
     ROW_NUMBER() OVER (ORDER BY `PRICE`) AS RANKING
 FROM product;
 
-SELECT * FROM product;
+SELECT * FROM products;
 
