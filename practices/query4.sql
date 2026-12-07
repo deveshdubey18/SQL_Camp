@@ -70,4 +70,42 @@ left join orders o
 on e.id = o.emp_id
 group by e.f_name, e.l_name;
 
+# customers whose orders are pending
+# using subquery
 
+select f_name,l_name
+from customers
+where ORDER_id in (select id from orders where status='DELIVERED');
+
+
+# products whose price is greater than avg of all products price
+select *
+from products
+where price > (select avg(price) from products);
+
+
+# category wise total revenue/sales
+-- select 
+--     p.name,
+--     p.category,
+--     p.price,
+--     o.num_sales,
+--     (o.num_sales*p.price) as total_price
+-- from products p
+-- join orders o
+-- on p.id = o.prod_id;
+
+select 
+    *,
+    sum(total_price) over (PARTITION BY t.cat) as 'TOTAL SALES PRICE'
+from (select 
+    p.name as name,
+    p.category as cat,
+    p.price,
+    o.num_sales,
+    (o.num_sales*p.price) as total_price
+from products p
+join orders o
+on p.id = o.prod_id
+) as t
+;
