@@ -53,6 +53,21 @@ from  employees
 CROSS JOIN products;
 
 
+# customers whose orders are pending
 
+select c.f_name, c.l_name, o.status
+from customers c
+join orders o
+on c.order_id = o.id
+where o.status = 'Delivered';
+
+
+# how many customers orders have by each employee
+
+select e.f_name, e.l_name, count(o.emp_id) as 'Total Orders'
+from employees e
+left join orders o
+on e.id = o.emp_id
+group by e.f_name, e.l_name;
 
 
