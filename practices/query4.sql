@@ -95,6 +95,8 @@ where price > (select avg(price) from products);
 -- join orders o
 -- on p.id = o.prod_id;
 
+
+# derived table to get category wise total revenue/sales
 select 
     *,
     sum(total_price) over (PARTITION BY t.cat) as 'TOTAL SALES PRICE'
@@ -109,3 +111,10 @@ join orders o
 on p.id = o.prod_id
 ) as t
 ;
+
+# union / union all
+select f_name,l_name from employees
+union 
+select f_name,l_name from customers;
+
+
