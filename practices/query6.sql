@@ -24,3 +24,13 @@ where id=30;
 ## saving the changes made in the transaction
 commit;
 
+## rollback the changes made in the transaction
+start transaction;
+
+delete from employees
+where id=31;
+
+SELECT * from employees;
+
+rollback;
+-- Rollback the changes made in the transaction
