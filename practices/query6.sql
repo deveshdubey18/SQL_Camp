@@ -36,3 +36,27 @@ rollback;
 -- Rollback the changes made in the transaction
 
 ## savepoints in Transactions
+
+start TRANSACTION;
+
+insert into customers (id,f_name,l_name,contact,order_id)
+values(33,'hari','g',null,30);
+
+#creating a savepoint
+savepoint s1;
+
+delete from customers;    --  ## here we mistakenly deleted all the records from the customers table
+savepoint s2;
+
+select * from customers;
+
+/*
+rollback; 
+If we use rollback here, it will rollback the entire transaction and we will lose the newly inserted record as well.
+So, we will use rollback to savepoint s1 to undo the delete operation and keep the newly inserted record intact.
+*/
+
+rollback to s1;  -- Rollback to savepoint s1 to undo the delete operation
+
+
+
